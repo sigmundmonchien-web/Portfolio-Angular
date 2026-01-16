@@ -1,0 +1,50 @@
+
+<section id="services">
+  <div class="header-intro-wrapper">
+    <div class="header-container">
+      <h1>MES SERVICES</h1>
+    </div>
+    <p class="intro">
+      En tant que développeuse web en formation, je propose des services adaptés aux besoins de projets en création ou en amélioration.
+    </p>
+  </div>
+
+  <!-- Compétences -->
+  <div class="services-container">
+    <h2>Compétences</h2>
+
+    @if (loadingC()) {
+      <p>Chargement des compétences…</p>
+    } @else if (errorC()) {
+      <p class="error">{{ errorC() }}</p>
+    } @else if (!competences() || competences().length === 0) {
+      <p>Aucune compétence disponible pour le moment.</p>
+    } @else {
+      <ul class="competence-list">
+        @for (service of competences(); track service.id) {
+          <li>{{ service.nom }}</li>
+        }
+      </ul>
+    }
+  </div>
+
+  <!-- Technologies (liste globale) -->
+  <div class="services-container">
+    <h2>Technologies</h2>
+
+    @if (loadingT()) {
+      <p>Chargement des technologies…</p>
+    } @else if (errorT()) {
+      <p class="error">{{ errorT() }}</p>
+    } @else if (!technologies() || technologies().length === 0) {
+      <p>Aucune technologie disponible pour le moment.</p>
+    } @else {
+      <ul class="tech-list">
+        @for (tech of technologies(); track tech.id) {
+          <li>{{ tech.nom }}</li>
+        }
+      </ul>
+    }
+  </div>
+</section>
+``

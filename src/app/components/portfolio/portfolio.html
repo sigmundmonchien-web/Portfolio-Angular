@@ -1,0 +1,51 @@
+
+<!-- Section Portfolio -->
+<main class="main-container">
+  <section id="portfolio">
+    <div class="portfolio-text-block">
+      <h1>Bienvenue sur mon <em>portfolio</em></h1>
+      <div class="portfolio-text-content">
+        <p class="intro">
+          Passionnée par le développement web, j’ai exploré mes compétences en HTML, CSS, JavaScript et PHP à travers ces projets.
+        </p>
+        <p class="conclusion">Bonne visite !</p>
+      </div>
+    </div>
+
+  
+
+<div class="portfolio-sections">
+
+  @if (projects().length>0) {
+   @for (project of projects(); track project.id) {
+      <div class="section">
+        <h2>{{ project.titre }}</h2>
+        <p>{{ project.description }}</p>
+
+        @if (project.image) {
+          <img
+            [src]="imageUrl(project.image)"
+            [alt]="'Image du projet ' + project.titre"
+            style="max-width: 100%; height: auto;"
+          />
+        }
+
+        
+@if (project.technologies.length) {
+  <p>
+    <strong>Technologies :</strong>
+    @for (t of project.technologies; track t.id; let last = $last) {
+      {{ t.nom }}@if (!last) {, }
+    }
+  </p>
+}
+
+      </div>
+    }
+  } @else {
+    <p>Aucun projet pour le moment.</p>
+  }
+</div>
+
+  </section>
+</main>

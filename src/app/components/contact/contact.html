@@ -1,0 +1,74 @@
+
+<section id="contact">
+  <div class="contact-container">
+    <!-- Bloc avec les informations de contact -->
+    <div class="contact-info">
+      <h1>Me Contacter</h1>
+      <!-- Introduction sous forme de question -->
+      <p class="intro">Vous avez un projet, une question ou envie d’échanger ?</p>
+
+      <!-- Informations de contact -->
+      <p>📧 <strong>Email :</strong> <a href="mailto:alberty_s@live.be">alberty_s@live.be</a></p>
+      <p>📂 <strong>GitLab :</strong> <a href="https://git.bes-webdeveloper-seraing.be/alberty">https://git.bes-webdeveloper-seraing.be/alberty</a></p>
+      <p>🌍 <strong>Portfolio :</strong> <a href="https://monportfolio.commonportfolio.com">https://monportfolio.commonportfolio.com</a></p>
+    </div>
+
+    <!-- Bloc avec le formulaire de contact -->
+    <div class="contact-form">
+      <p class="form-intro">Ou laissez-moi un message via le formulaire ci-dessous :</p>
+
+      <form [formGroup]="contactForm" (ngSubmit)="sendMessage()" novalidate>
+        <!-- Nom -->
+        <label for="nom">Nom</label>
+        <input
+          id="nom"
+          type="text"
+          formControlName="nom"
+          [class.invalid]="contactForm.controls.nom.touched && contactForm.controls.nom.invalid"
+          autocomplete="name"
+        />
+        @if (contactForm.controls.nom.touched && contactForm.controls.nom.invalid) {
+          <div class="error">Le nom est obligatoire.</div>
+        }
+
+        <!-- Email -->
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          [class.invalid]="contactForm.controls.email.touched && contactForm.controls.email.invalid"
+          autocomplete="email"
+          inputmode="email"
+        />
+        @if (contactForm.controls.email.touched && contactForm.controls.email.invalid) {
+          <div class="error">Email invalide.</div>
+        }
+
+        <!-- Message -->
+        <label for="message">Message</label>
+        <textarea
+          id="message"
+          rows="5"
+          formControlName="message"
+          [class.invalid]="contactForm.controls.message.touched && contactForm.controls.message.invalid"
+        ></textarea>
+        @if (contactForm.controls.message.touched && contactForm.controls.message.invalid) {
+          <div class="error">Le message est obligatoire.</div>
+        }
+
+        <!-- Bouton d'envoi -->
+        <button type="submit" [disabled]="sending || contactForm.invalid">
+          @if (sending) { <span>Envoi…</span> } @else { <span>Envoyer</span> }
+        </button>
+      </form>
+
+      <!-- Messages de retour -->
+      @if (sentOk === true) {
+        <p class="success">Votre message a bien été envoyé ✅</p>
+      } @else if (sentOk === false) {
+        <p class="error">Échec de l’envoi. {{ errorMsg }}</p>
+      }
+    </div>
+  </div>
+</section>
