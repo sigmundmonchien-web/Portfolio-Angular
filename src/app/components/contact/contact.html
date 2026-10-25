@@ -9,8 +9,7 @@
 
       <!-- Informations de contact -->
       <p>📧 <strong>Email :</strong> <a href="mailto:alberty_s@live.be">alberty_s@live.be</a></p>
-      <p>📂 <strong>GitLab :</strong> <a href="https://git.bes-webdeveloper-seraing.be/alberty">https://git.bes-webdeveloper-seraing.be/alberty</a></p>
-      <p>🌍 <strong>Portfolio :</strong> <a href="https://monportfolio.commonportfolio.com">https://monportfolio.commonportfolio.com</a></p>
+      <p>📂 <strong>GitHub :</strong> <a href="https://github.com/sigmundmonchien-web" target="_blank" rel="noopener">github.com/sigmundmonchien-web</a></p>
     </div>
 
     <!-- Bloc avec le formulaire de contact -->
@@ -54,21 +53,32 @@
           [class.invalid]="contactForm.controls.message.touched && contactForm.controls.message.invalid"
         ></textarea>
         @if (contactForm.controls.message.touched && contactForm.controls.message.invalid) {
-          <div class="error">Le message est obligatoire.</div>
+          <div class="error">Le message doit faire entre 10 et 5000 caractères.</div>
         }
 
+        <!-- Pot de miel anti-spam : caché aux humains, ne pas remplir -->
+        <div style="position: absolute; left: -10000px" aria-hidden="true">
+          <label for="website">Ne pas remplir</label>
+          <input id="website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+        </div>
+
         <!-- Bouton d'envoi -->
-        <button type="submit" [disabled]="sending || contactForm.invalid">
-          @if (sending) { <span>Envoi…</span> } @else { <span>Envoyer</span> }
+        <button type="submit" [disabled]="sending()">
+          @if (sending()) { <span>Envoi…</span> } @else { <span>Envoyer</span> }
         </button>
       </form>
 
       <!-- Messages de retour -->
-      @if (sentOk === true) {
-        <p class="success">Votre message a bien été envoyé ✅</p>
-      } @else if (sentOk === false) {
-        <p class="error">Échec de l’envoi. {{ errorMsg }}</p>
-      }
+      <div aria-live="polite">
+        @if (sentOk() === true) {
+          <p class="success">Votre message a bien été envoyé ✅</p>
+        } @else if (sentOk() === false) {
+          <p class="error">Échec de l’envoi. {{ errorMsg() }}</p>
+          @for (detail of errorDetails(); track detail) {
+            <p class="error">{{ detail }}</p>
+          }
+        }
+      </div>
     </div>
   </div>
 </section>

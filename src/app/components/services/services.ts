@@ -1,5 +1,5 @@
 
-import { Component, inject, signal, WritableSignal, Signal } from '@angular/core';
+import { Component, OnInit, inject, signal, WritableSignal, Signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ApiService } from '../../services/api';
 import { Competence, Technology } from '../../model/project.model';
@@ -11,7 +11,7 @@ import { Competence, Technology } from '../../model/project.model';
   templateUrl: './services.html',
   styleUrl: './services.css',
 })
-export class Services {
+export class Services implements OnInit {
   private api = inject(ApiService);
 
   private readonly _competences: WritableSignal<Competence[]> = signal<Competence[]>([]);
@@ -28,9 +28,9 @@ export class Services {
   ngOnInit(): void {
     this.loadingC.set(true);
     this.api.getCompetences().subscribe({
-      next: (data: any) => {
+      next: (data) => {
         this.loadingC.set(false);
-        this._competences.set(Array.isArray(data) ? data : []);
+        this._competences.set(data);
       },
       error: (err) => {
         this.loadingC.set(false);
@@ -40,9 +40,9 @@ export class Services {
 
     this.loadingT.set(true);
     this.api.getTechnologies().subscribe({
-      next: (data: any) => {
+      next: (data) => {
         this.loadingT.set(false);
-        this._technologies.set(Array.isArray(data) ? data : []);
+        this._technologies.set(data);
       },
       error: (err) => {
         this.loadingT.set(false);

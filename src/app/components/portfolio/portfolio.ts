@@ -1,5 +1,4 @@
-
-import { Component, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ApiService } from '../../services/api';
 import { Project } from '../../model/project.model';
@@ -11,26 +10,23 @@ import { Project } from '../../model/project.model';
   templateUrl: './portfolio.html',
   styleUrl: './portfolio.css',
 })
-export class Portfolio{
+export class Portfolio {
+  private api = inject(ApiService);
 
-  projects: WritableSignal<Project[]> = signal([]);
+  projects = signal<Project[]>([]);
+  loading = signal(true);
+  error = signal('');
 
-  constructor(private apiService: ApiService) {
-      this.apiService.getProjects().subscribe({
-    next: (data) => {
-      console.log('[API RAW DATA]', data);
-      console.log('[TYPE]', Array.isArray(data));
-        console.log('[LENGTH]', data?.length);
-
-      this.projects.set(data);
-    }
-  });
-  
-}
-  imageUrl(fileName: string): string {
-    return (
-      'https://alberty.bes-webdeveloper-seraing.be/portfoliodynamique/admin/uploads/' +
-      encodeURIComponent(fileName)
-    );
+  constructor() {
+    this.api.getProjects().subscribe({
+      next: (projects) => {
+        this.projects.set(projects);
+        this.loading.set(false);
+      },
+      error: (err) => {
+        this.error.set(err.message);
+        this.loading.set(false);
+      },
+    });
   }
 }
