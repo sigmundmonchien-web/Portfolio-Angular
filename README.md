@@ -4,6 +4,8 @@ Première version de mon portfolio, réalisée en **Angular** pendant ma formati
 
 Je la garde comme **démo de mon parcours** : elle montre d'où je suis partie. La version actuelle, au design « Nocturne », est réécrite en React : [Portfolio-React](https://github.com/sigmundmonchien-web/Portfolio-React).
 
+> Développé avec l'aide de Claude (Anthropic), un assistant IA utilisé pour proposer du code, le relire et rédiger les commentaires qui expliquent son fonctionnement.
+
 ## Ce que fait cette version
 
 - Site en **5 pages** avec le routeur Angular : accueil, à propos, portfolio, services, contact
